@@ -58,12 +58,37 @@ Mỗi modulus có 4096 bit. Nếu p, a, q, b độc lập thì không thể phâ
 ## Lỗ hổng
 
 q và b chỉ lệch p và a một khoảng rất nhỏ, vì chúng được tạo bằng nextprime(nextprime(...)).
-Mà khoảng cách giữa hai số nguyên tố liên tiếp quanh 2^2048 trung bình khoảng `ln(2^2048) ~ 1419`.
-Vì vậy, q − p chỉ cỡ vài nghìn, so với p cỡ 10^616.
+Giả sử gọi pi(N) là số lượng số nguyên tố không vượt quá N. 
+Có:
+
+```text
+pi(N) ~ N / ln(N) khi N -> +inf
+
+đồng nghĩa với việc tỉ số của pi(N) / [N / ln(N)] sẽ tiến về 1
+```
+
+Suy ra, mật độ số nguyên tố tại lân cận N là đạo hàm của pi(N):
+
+```text
+d/dN [N / ln(N)] = 1/ln(N) − (1/ln(N))^2 ~ 1/ln(N)
+
+(nghĩa là khi N lớn, số hạng thứ hai sẽ không đáng kể)
+```
+
+Vậy nên, xác suất "một số ngẫu nhiên gần N là số nguyên tố" sẽ xấp xỉ 1/ln(N). 
+Về trung bình thì cứ đi qua ln(N) số nguyên liên tiếp thì lại gặp một số nguyên tố. 
+Do đó, khoảng cách trung bình giữa hai số nguyên tố liên tiếp quanh N là ln(N).
+Áp dụng cho N = 2^2048, ta có:
+
+```text
+ln(2^2048) = 2048 x ln(2) ~ 1419.565426
+```
+
+Vì vậy, hiệu q − p chỉ cỡ vài nghìn.
 
 ## Ý tưởng
 
-Như đã nêu ở trên, q và b chỉ cách p và a một khoảng nhỏ.
+Quay trở lại thử thách, như đã nêu ở trên, q và b chỉ cách p và a một khoảng nhỏ.
 Bây giờ chúng ta hãy thử đặt `q = p + d1` và `b = a + d2`, với d1, d2 là các số chẵn nhỏ (hiệu của hai số nguyên tố lẻ).
 Khi đó, 2 modulus không còn độc lập:
 
