@@ -98,7 +98,7 @@ Vì thế:
 ## Cách giải
 
 1. Duyệt d1, d2 chẵn cho đến khi biệt thức `disc = S^2 - 4 x P là số chính phương`.
-2. Từ nghiệm của phương trình bậc hai, `p = (S + sqrt(disc)) / (2 x d2)` (p / d2 = X), rồi `a = n / p`. Sau đó có `q = p + d1` và `b = a + d2`.
+2. Từ nghiệm của phương trình bậc hai, `p = (S + sqrt(disc)) / (2 x d2)`, rồi `a = n / p`.
 3. Tính `phi(n) = (p − 1) x (a − 1)` và `d = (1/65537) mod phi(n)`, rồi giải mã ra được `flag = c1^d mod n`.
 
 ## Solver
