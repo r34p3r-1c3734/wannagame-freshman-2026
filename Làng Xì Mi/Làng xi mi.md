@@ -64,7 +64,7 @@ Vì vậy, q − p chỉ cỡ vài nghìn, so với p cỡ 10^616.
 ## Ý tưởng
 
 Như đã nêu ở trên, q và b chỉ cách p và a một khoảng nhỏ.
-Bây giờ chúng ta hãy thử đặt `q = p + d1` và `b = a + d2`, với d1, d2 là các số chẵn nhỏ (hiệu của hai số nguyên tố lẻ q và p).
+Bây giờ chúng ta hãy thử đặt `q = p + d1` và `b = a + d2`, với d1, d2 là các số chẵn nhỏ (hiệu của hai số nguyên tố lẻ).
 Khi đó, 2 modulus không còn độc lập:
 
 ```text
