@@ -21,8 +21,8 @@ q = nextprime(nextprime(p))
 a = getPrime(2048)
 b = nextprime(nextprime(a))
 
-n = p *a
-m = q* b
+n = p * a
+m = q * b
 
 c1 = pow(flag, 65537, n)
 c2 = pow(flag, 65537, m)
